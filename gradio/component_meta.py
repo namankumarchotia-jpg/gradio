@@ -145,20 +145,20 @@ def create_or_modify_pyi(
             + lines[last_empty_line_before_class:]
         )
         with no_raise_exception():
-            pyi_file.write_text("\n".join(lines))
+            pyi_file.write_text("\n".join(lines), encoding="utf-8")
     with no_raise_exception():
         current_interface, _ = extract_class_source_code(
-            pyi_file.read_text(), class_name
+            pyi_file.read_text(encoding="utf-8"), class_name
         )
         if not current_interface:
-            with open(str(pyi_file), mode="a") as f:
+            with open(str(pyi_file), mode="a", encoding="utf-8") as f:
                 f.write(new_interface)
         else:
-            contents = pyi_file.read_text()
+            contents = pyi_file.read_text(encoding="utf-8")
             contents = contents.replace(current_interface, new_interface.strip())
-            current_contents = pyi_file.read_text()
+            current_contents = pyi_file.read_text(encoding="utf-8")
             if current_contents != contents:
-                pyi_file.write_text(contents)
+                pyi_file.write_text(contents, encoding="utf-8")
 
 
 def get_local_contexts():

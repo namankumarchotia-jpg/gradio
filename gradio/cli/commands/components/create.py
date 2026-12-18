@@ -142,7 +142,9 @@ def _create(
 
             answer_qs = Confirm.ask("\nDo you want to answer them now?")
 
-            pyproject_toml = parse((directory / "pyproject.toml").read_text())
+            pyproject_toml = parse(
+                (directory / "pyproject.toml").read_text(encoding="utf-8")
+            )
 
             if answer_qs:
                 name = pyproject_toml["project"]["name"]  # type: ignore
@@ -187,10 +189,12 @@ def _create(
                 with open(directory / "pyproject.toml", "w", encoding="utf-8") as f:
                     dump(pyproject_toml, f)
 
-        (directory / "demo" / "requirements.txt").write_text(package_name)
+        (directory / "demo" / "requirements.txt").write_text(
+            package_name, encoding="utf-8"
+        )
         readme_path = Path(__file__).parent / "files" / "README.md"
 
-        readme_contents = readme_path.read_text()
+        readme_contents = readme_path.read_text(encoding="utf-8")
         tags = f", {', '.join(keywords)}" if keywords else ""
         template = f", {template}"
         readme_contents = (
@@ -199,6 +203,6 @@ def _create(
             .replace("<<tags>>", tags)
             .replace("<<template>>", template)
         )
-        (directory / "README.md").write_text(readme_contents)
+        (directory / "README.md").write_text(readme_contents, encoding="utf-8")
 
         print("\nComponent creation [bold][magenta]complete[/][/]!")

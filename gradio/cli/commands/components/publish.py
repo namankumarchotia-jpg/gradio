@@ -240,7 +240,7 @@ def _publish(
         pyproject_toml_path = source_dir / "pyproject.toml"
 
         try:
-            pyproject_toml = parse(pyproject_toml_path.read_text())
+            pyproject_toml = parse(pyproject_toml_path.read_text(encoding="utf-8"))
             package_name = pyproject_toml["project"]["name"]  # type: ignore
         except Exception:
             (package_name, _) = wheel_file.name.split("-")[:2]

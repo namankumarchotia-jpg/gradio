@@ -187,7 +187,7 @@ def run_command(
             docs, name, description, local_version, demo, space, repo, pypi_exists
         )
 
-        readme_content = Path(_readme_path).read_text()
+        readme_content = Path(_readme_path).read_text(encoding="utf-8")
 
         with open(_readme_path, "w", encoding="utf-8") as f:
             yaml_regex = re.search(

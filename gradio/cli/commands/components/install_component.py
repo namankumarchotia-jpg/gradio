@@ -70,7 +70,9 @@ def _get_frontend_dir(directory: Path) -> Path:
     """
     default_frontend_dir = directory / "frontend"
     try:
-        pyproject_toml = parse((directory / "pyproject.toml").read_text())
+        pyproject_toml = parse(
+            (directory / "pyproject.toml").read_text(encoding="utf-8")
+        )
         package_name = pyproject_toml["project"]["name"]  # type: ignore
     except Exception:
         return default_frontend_dir

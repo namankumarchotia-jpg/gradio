@@ -62,7 +62,9 @@ def _build(
         live.update(
             f":package: Building package in [orange3]{str(name.name)}[/]", add_sleep=0.2
         )
-        pyproject_toml = parse((path / "pyproject.toml").read_text())
+        pyproject_toml = parse(
+                (path / "pyproject.toml").read_text(encoding="utf-8")
+            )
         package_name = get_deep(pyproject_toml, ["project", "name"])
 
         python_path = _get_executable_path(
@@ -81,7 +83,9 @@ def _build(
                 "Please install it with the gradio cc install command before building it."
             ) from e
         if bump_version:
-            pyproject_toml = parse((path / "pyproject.toml").read_text())
+            pyproject_toml = parse(
+                (path / "pyproject.toml").read_text(encoding="utf-8")
+            )
             version = semantic_version.Version(
                 pyproject_toml["project"]["version"]  # type: ignore
             ).next_patch()
