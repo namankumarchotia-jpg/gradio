@@ -38,6 +38,7 @@ from gradio.utils import (
     get_function_params,
     get_heartbeat_rate,
     get_icon_path,
+    get_node_path,
     get_type_hints,
     ipython_check,
     is_allowed_file,
@@ -1152,3 +1153,17 @@ class TestSafeAcloseIterator:
         # After aclose, async generator should raise StopAsyncIteration
         with pytest.raises(StopAsyncIteration):
             await ag.__anext__()
+
+
+def test_get_node_path_returns_none_when_node_missing(monkeypatch):
+    monkeypatch.delenv("GRADIO_NODE_PATH", raising=False)
+    monkeypatch.setenv("PATH", "")
+    with (
+        patch("gradio.utils.shutil.which", return_value=None),
+        patch(
+            "gradio.utils.subprocess.check_output",
+            side_effect=FileNotFoundError,
+        ),
+        patch("gradio.utils.os.path.exists", return_value=False),
+    ):
+        assert get_node_path() is None

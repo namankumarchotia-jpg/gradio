@@ -2023,7 +2023,6 @@ def get_node_path():
 
     # Check common install locations
     common_paths = [
-        sys.executable,
         "/usr/bin/node",
         "/usr/local/bin/node",
         "C:\\Program Files\\nodejs\\node.exe",
